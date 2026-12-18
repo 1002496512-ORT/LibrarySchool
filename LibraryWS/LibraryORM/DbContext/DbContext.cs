@@ -73,5 +73,11 @@ namespace LibraryWS.LibraryORM
             this.dbCommand.CommandText = sql;
             return this.dbCommand.ExecuteNonQuery();
         }
+
+        public void AddParameter(string parameterName, object value)
+        {
+            OleDbParameter parameter = new OleDbParameter(parameterName, value);
+            this.dbCommand.Parameters.Add(parameter);
+        }   
     }
 }
