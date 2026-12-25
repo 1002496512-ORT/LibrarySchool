@@ -29,9 +29,6 @@ namespace LibraryWS.Controllers
             catalogViewModel.Ganres = this.uowRepositories.GenreRepository.GetAll();
             this.dbContext.CloseDb();
             return catalogViewModel;
-
-
-
         }
 
 
