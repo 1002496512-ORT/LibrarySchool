@@ -20,7 +20,7 @@ namespace LibraryWS.LibraryORM
         public List<Ganre> GetAll()
         {
             List<Ganre> ganres = new List<Ganre>();
-            string sql = "SELECT * FROM Ganres";
+            string sql = "SELECT * FROM Genres";
             this.dbContext.ClearParameters();
             using (var reader = this.dbContext.Read(sql))
             {

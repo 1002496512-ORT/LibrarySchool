@@ -15,5 +15,6 @@ namespace LibraryWS.LibraryORM
                 BorrowStatus = Convert.ToString(reader["BorrowStatus"]),
                 ReaderId = Convert.ToString(reader["ReaderId"])
             };
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using LibraryWS.LibraryORM.ModelCreators;
+﻿using LibraryWS.LibraryORM;
 
 namespace LibraryWS.LibraryORM
 {

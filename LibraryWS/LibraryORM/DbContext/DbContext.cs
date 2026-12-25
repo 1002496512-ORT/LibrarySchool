@@ -12,7 +12,7 @@ namespace LibraryWS.LibraryORM
         public DbContext()
         {
             this.dbConnection = new OleDbConnection();
-            this.dbConnection.ConnectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\AlexLesson\2026-2027\LibrarySchool\LibraryWS\App_Data\Library.accdb";
+            this.dbConnection.ConnectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\AlexLesson\LibraryWS\App_Data\Library.accdb";
             this.dbCommand = new OleDbCommand();
             this.dbCommand.Connection = this.dbConnection;
 
