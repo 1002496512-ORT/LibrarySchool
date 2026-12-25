@@ -11,15 +11,17 @@ namespace LibraryWS.LibraryORM
     
         public bool Delete(string id)
         {
-            string sql = $"DELETE FROM Authors WHERE AuthorId = @Id";
-            this.dbContext.AddParameter("@Id", id); 
-            return  this.dbContext.Delete(sql)>0;
+            string sql = "DELETE FROM Authors WHERE AuthorId = @Id";
+            this.dbContext.ClearParameters();
+            this.dbContext.AddParameter("@Id", id);
+            return this.dbContext.Delete(sql) > 0;
         }
 
         public List<Author> GetAll()
         {
             List<Author> authors = new List<Author>();
             string sql = "SELECT * FROM Authors";
+            this.dbContext.ClearParameters();
             using (var reader = this.dbContext.Read(sql))
             {
                 while (reader.Read())
@@ -34,7 +36,19 @@ namespace LibraryWS.LibraryORM
 
         public Author GetById(string id)
         {
-            throw new NotImplementedException();
+          
+            string sql = "SELECT * FROM Authors WHERE AuthorId = @Id";
+            this.dbContext.ClearParameters();
+            this.dbContext.AddParameter("@Id", id);
+            using (var reader = this.dbContext.Read(sql))
+            {
+                if (reader.Read())
+                {
+                    return this.uowCreators.AuthorCreator.CreateModel(reader);
+                   
+                }
+            }
+            return null;
         }
 
         public bool Insert(Author model)
@@ -45,7 +59,8 @@ namespace LibraryWS.LibraryORM
                             VALUES (@AuthorFirstName, @AuthorLastName,
                                     @AuthorPicture, @AuthorYear,
                                     @CountryId)";
-            
+
+            this.dbContext.ClearParameters();
             this.dbContext.AddParameter("@AuthorFirstName", model.AuthorFirstName);
             this.dbContext.AddParameter("@AuthorLastName", model.AuthorLastName);
             this.dbContext.AddParameter("@AuthorPicture", model.AuthorPicture);
@@ -63,8 +78,9 @@ namespace LibraryWS.LibraryORM
                             AuthorPicture = @AuthorPicture, 
                             AuthorYear = @AuthorYear, 
                             CountryId = @CountryId
-                            WHERE AuthorId = @AuthorId";    
-            
+                            WHERE AuthorId = @AuthorId";
+
+            this.dbContext.ClearParameters();
             this.dbContext.AddParameter("@AuthorFirstName", model.AuthorFirstName);
             this.dbContext.AddParameter("@AuthorLastName", model.AuthorLastName);
             this.dbContext.AddParameter("@AuthorPicture", model.AuthorPicture);

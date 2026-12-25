@@ -11,7 +11,7 @@ namespace LibraryWS.LibraryORM
                           UOWCreators uowCreators)
         {
             this.dbContext = dbContext;
-            uowCreators = uowCreators;
+            this.uowCreators = uowCreators;
         }
     }
 }

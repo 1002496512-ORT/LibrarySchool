@@ -3,7 +3,7 @@ using System.Data;
 
 namespace LibraryWS.LibraryORM
 {
-    public class GanreCreator
+    public class GanreCreator : IModelCreator<Ganre>
     {
         public Ganre CreateModel(IDataReader reader)
         {

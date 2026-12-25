@@ -8,10 +8,11 @@ namespace LibraryWS.LibraryORM
         {
 
             Author author = new Author();
+            author.AuthorId = Convert.ToString(reader["AuthorId"]);
             author.AuthorFirstName = Convert.ToString(reader["AuthorFirstName"]);
             author.AuthorLastName = Convert.ToString(reader["AuthorLastName"]);
             author.AuthorPicture = Convert.ToString(reader["AuthorPicture"]);
-            author.AuthorYear = Convert.ToInt16(reader["AuthorPicture"]);
+            author.AuthorYear = Convert.ToInt16(reader["AuthorYear"]);
             author.CountryId = Convert.ToInt16(reader["CountryId"]);
             return author;
         }

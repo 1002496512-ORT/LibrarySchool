@@ -78,6 +78,11 @@ namespace LibraryWS.LibraryORM
         {
             OleDbParameter parameter = new OleDbParameter(parameterName, value);
             this.dbCommand.Parameters.Add(parameter);
-        }   
+        }
+
+        public void ClearParameters()
+        {
+            this.dbCommand.Parameters.Clear();
+        }
     }
 }
